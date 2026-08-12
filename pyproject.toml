@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pii-redaction-tool"
+version = "1.0.0"
+description = "Hybrid PII detection and deterministic pseudonymization for DOCX files"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "presidio-analyzer==2.2.364",
+    "presidio-anonymizer==2.2.364",
+    "spacy==3.8.15",
+    "python-docx==1.2.0",
+    "Faker==40.36.0",
+    "phonenumbers==9.0.36"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.12"
+]
+
+[project.scripts]
+pii-redact = "pii_redactor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-config --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["pii_redactor"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
