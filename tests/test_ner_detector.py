@@ -9,7 +9,9 @@ def detector() -> NERDetector:
     return NERDetector()
 
 
-def test_detects_person_company_and_address(detector: NERDetector) -> None:
+def test_detects_person_company_and_address(
+    detector: NERDetector,
+) -> None:
     text = (
         "Contact Person: Sarthak Malvadkar. "
         "He works at KSH International Limited. "
@@ -18,7 +20,9 @@ def test_detects_person_company_and_address(detector: NERDetector) -> None:
     )
 
     detections = detector.detect(text)
-    detected_types = {detection.entity_type for detection in detections}
+    detected_types = {
+        detection.entity_type for detection in detections
+    }
 
     assert PIIType.FULL_NAME in detected_types
     assert PIIType.COMPANY_NAME in detected_types
@@ -28,8 +32,12 @@ def test_detects_person_company_and_address(detector: NERDetector) -> None:
         assert text[detection.start : detection.end] == detection.text
 
 
-def test_does_not_treat_location_as_address(detector: NERDetector) -> None:
-    detections = detector.detect("The conference was held in Pune.")
+def test_does_not_treat_location_as_address(
+    detector: NERDetector,
+) -> None:
+    detections = detector.detect(
+        "The conference was held in Pune."
+    )
 
     assert all(
         detection.entity_type is not PIIType.PHYSICAL_ADDRESS
@@ -37,9 +45,12 @@ def test_does_not_treat_location_as_address(detector: NERDetector) -> None:
     )
 
 
-def test_filters_regulatory_organization(detector: NERDetector) -> None:
+def test_filters_regulatory_organization(
+    detector: NERDetector,
+) -> None:
     detections = detector.detect(
-        "The Securities and Exchange Board of India issued the regulations."
+        "The Securities and Exchange Board of India "
+        "issued the regulations."
     )
 
     assert all(
@@ -48,5 +59,7 @@ def test_filters_regulatory_organization(detector: NERDetector) -> None:
     )
 
 
-def test_empty_text_returns_no_ner_detections(detector: NERDetector) -> None:
+def test_empty_text_returns_no_ner_detections(
+    detector: NERDetector,
+) -> None:
     assert detector.detect("") == []

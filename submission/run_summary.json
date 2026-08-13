@@ -1,0 +1,21 @@
+{
+  "field_links_neutralized": 105,
+  "hyperlinks_neutralized": 0,
+  "image_relationships_removed": 8,
+  "images_removed": 10,
+  "input_path": "data/input/Red Herring Prospectus.docx",
+  "metadata_fields_scrubbed": 5,
+  "output_path": "submission/redacted_prospectus.docx",
+  "paragraphs_modified": 358,
+  "paragraphs_scanned": 4254,
+  "replacements_by_type": {
+    "COMPANY_NAME": 143,
+    "EMAIL_ADDRESS": 50,
+    "FULL_NAME": 221,
+    "IN_CIN": 9,
+    "PHONE_NUMBER": 34,
+    "PHYSICAL_ADDRESS": 45,
+    "URL": 52
+  },
+  "replacements_made": 554
+}
